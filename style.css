@@ -154,18 +154,7 @@
   .slide-tag[data-type="hoatdong"]{background:var(--accent);color:var(--g-deep)}
   .slide-tag[data-type="banru"]{background:var(--coral)}
   .slide-tag[data-type="lehoi"]{background:#c084fc}
-  /* Mobile/tablet: hiển thị carousel dạng nhỏ, xếp dưới text hero (thay vì ẩn hoàn toàn). */
-  @media(max-width:1100px){
-    .hero-carousel{position:static;transform:none;width:100%;max-width:380px;height:240px;margin:32px auto 0;perspective:none;order:2}
-    .hero-carousel::before{display:none}
-    .slide.next,.slide.prev{display:none}
-    .slide.active{transform:none}
-    .slide-caption{left:14px;right:14px;bottom:14px;padding:10px 14px}
-    .slide-caption strong{font-size:.88rem}
-  }
-  @media(max-width:480px){
-    .hero-carousel{height:200px;max-width:320px}
-  }
+  @media(max-width:1100px){.hero-carousel{display:none}}
   /* Medium screens: nav pills compact hơn để không tràn dòng */
   @media(max-width:1280px){
     .nav-links{gap:4px;font-size:.82rem}
