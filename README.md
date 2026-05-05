@@ -1,52 +1,47 @@
-# Brand — Hệ thống Hồ sơ số Mầm non
+# Hồ sơ số Trường Mầm non
 
-Repository chứa **tài nguyên thương hiệu chung** cho toàn bộ hệ sinh thái Hồ sơ số Mầm non.
+Website quản lý hồ sơ số cho trường mầm non.
+Dữ liệu đồng bộ tự động từ Google Sheet qua Google Apps Script.
 
-## Mục đích
+## Tính năng
 
-Mỗi trường mầm non sử dụng hệ thống Hồ sơ số có 1 repository riêng (vd `mamnonnghivan`, `mamnondiexuan`...). Tuy nhiên có một số tài nguyên chung không nên copy lẻ tẻ vào từng repo:
+- 6 nhóm Hồ sơ số với liên kết tới Google Drive
+- Quản lý CBGV, danh sách trẻ, lớp học
+- Hệ thống KĐCL - TĐG: 5 Tiêu chuẩn × 22 Tiêu chí (theo TT 22/2024)
+- Báo cáo Tự đánh giá theo 7 bước (CV 5942/BGDĐT-QLCL)
+- Trang quản trị: cập nhật cấu hình, mật khẩu, dữ liệu trực tiếp trên web
+- Responsive cho cả máy tính và điện thoại
 
-- **Banner Open Graph** — ảnh hiển thị khi share link qua Zalo / Facebook / Messenger
-- *(Sau này có thể bổ sung)* logo chung, favicon, fonts, icon set, v.v.
+## Cấu trúc 4 file
 
-Tập trung tại 1 repo giúp:
+- `index.html` — Giao diện + dữ liệu seed (tiêu chuẩn, tiêu chí, minh chứng)
+- `style.css` — Style (responsive desktop + mobile)
+- `app.js` — Logic frontend (render, CRUD, gọi API)
+- `README.md` — Tài liệu này
 
-- ✅ Đổi banner một lần → **toàn bộ N trường** tự động cập nhật
-- ✅ Repo trường gọn gàng, chỉ chứa code (4 file)
-- ✅ Dễ phối hợp khi muốn nâng cấp thiết kế đồng bộ
+## Triển khai cho 1 trường mới
 
-## Cấu trúc
+1. Copy 4 file của template sang repository riêng của trường
+2. Tạo Google Sheet từ template, nhập thông tin trường
+3. Triển khai Google Apps Script (`Code.gs`) → lấy URL Web App `/exec`
+4. Dán URL vào hằng `API_URL` ở gần cuối `index.html`
+5. Bật GitHub Pages cho repository → web hoạt động
 
-```
-hoso-mamnon-brand/
-├── og-banner.jpg          Banner share Zalo/FB (1200×630px)
-└── README.md              Tài liệu này
-```
+## Cấu hình ban đầu
 
-## URL công khai
+Vào trang Admin (nút ⚙ Admin trên thanh điều hướng):
 
-Sau khi bật GitHub Pages, các tài nguyên sẽ truy cập được tại:
+- Cập nhật tên trường, địa chỉ, điện thoại, email, hiệu trưởng, bản đồ
+- Đổi mật khẩu Admin (mặc định `admin@2026`)
+- Bổ sung link Google Drive cho từng đầu mục hồ sơ
 
-- `https://schoolrecords.github.io/hoso-mamnon-brand/og-banner.jpg`
+## Căn cứ pháp lý
 
-Đây là URL được tham chiếu trong `index.html` của các trường thông qua thẻ:
+- Thông tư 19/2018/TT-BGDĐT (sửa đổi bởi TT 22/2024/TT-BGDĐT)
+- Công văn 5942/BGDĐT-QLCL ngày 28/12/2018
+- Nghị định 13/2023/NĐ-CP (bảo vệ dữ liệu cá nhân)
+- Nghị định 30/2020/NĐ-CP (định dạng văn bản hành chính)
 
-```html
-<meta property="og:image"
-      content="https://schoolrecords.github.io/hoso-mamnon-brand/og-banner.jpg">
-```
+## Tác giả
 
-## Cảnh báo
-
-⚠ **KHÔNG xóa, đổi tên, hoặc chuyển repo** — sẽ làm hỏng tính năng share Zalo/Facebook trên TẤT CẢ trường đang sử dụng.
-
-⚠ Nếu cần đổi banner: thay file `og-banner.jpg` (giữ nguyên tên), commit. Sau ~1-2 phút GitHub Pages cập nhật.
-
-⚠ Zalo và Facebook **cache ảnh OG trong 24-48h** ở phía họ. Để force refresh nhanh: vào https://www.opengraph.xyz/ → dán URL trang web → tool sẽ kích bot crawl lại ảnh mới.
-
-## Quy chuẩn ảnh banner
-
-- **Kích thước:** 1200 × 630 px (tỉ lệ 1.91:1) — chuẩn Open Graph
-- **Định dạng:** JPG (nén tốt, dung lượng nhỏ)
-- **Dung lượng:** dưới 5 MB (giới hạn của Facebook/Zalo)
-- **Nội dung:** giữ logo/biểu tượng ở **vùng trung tâm an toàn** (768×384px) vì Zalo/FB có thể crop 2 bên trên 1 số thiết bị
+Thiết kế bởi **Chung Trần**
